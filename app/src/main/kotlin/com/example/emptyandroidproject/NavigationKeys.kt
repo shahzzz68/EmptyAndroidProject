@@ -13,3 +13,6 @@ import kotlinx.serialization.Serializable
 
 /** Paste code, get a roast card you can share. */
 @Serializable data object Roast : NavKey
+
+/** Practice interview with fake questions, a token meter and a scorecard. */
+@Serializable data object MockInterview : NavKey

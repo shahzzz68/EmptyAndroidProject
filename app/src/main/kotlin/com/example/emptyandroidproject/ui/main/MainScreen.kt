@@ -51,6 +51,7 @@ fun MainScreen(
   modifier: Modifier = Modifier,
   onOpenSampling: () -> Unit = {},
   onOpenRoast: () -> Unit = {},
+  onOpenInterview: () -> Unit = {},
 ) {
   Scaffold(
     modifier = modifier,
@@ -93,6 +94,7 @@ fun MainScreen(
         StarterGrid(onPick = onAsk)
         SamplingCard(onClick = onOpenSampling)
         RoastEntryCard(onClick = onOpenRoast)
+        InterviewEntryCard(onClick = onOpenInterview)
       }
 
       Spacer(Modifier.size(16.dp))
@@ -194,6 +196,34 @@ private fun RoastEntryCard(onClick: () -> Unit) {
         Text("Roast my code", style = MaterialTheme.typography.titleSmall)
         Text(
           "Paste Kotlin, get a roast, a fix and a score to share.",
+          style = MaterialTheme.typography.bodyMedium,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+      }
+    }
+  }
+}
+
+/** Opens the Mock Interviewer screen. */
+@Composable
+private fun InterviewEntryCard(onClick: () -> Unit) {
+  Surface(
+    onClick = onClick,
+    modifier = Modifier.fillMaxWidth(),
+    shape = MaterialTheme.shapes.large,
+    color = MaterialTheme.colorScheme.surfaceContainerLowest,
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+  ) {
+    Row(
+      modifier = Modifier.padding(16.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+      IconTile(icon = R.drawable.ic_monitor)
+      Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text("Mock Interviewer", style = MaterialTheme.typography.titleSmall)
+        Text(
+          "Five Android questions, then a scorecard.",
           style = MaterialTheme.typography.bodyMedium,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

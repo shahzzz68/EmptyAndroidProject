@@ -67,3 +67,24 @@ Each day has one commit and one tag (`day-NN`) marking the project state at the 
 - Parse model text by labels (`Roast:`, `Fix:`, `Score:`); handle missing parts and code fences
 - Share an image: save bitmap to cache, `FileProvider` URI, `ACTION_SEND` with `FLAG_GRANT_READ_URI_PERMISSION`
 - Keep `roastedCode` in state so the card shows what was roasted, not what is typed now
+
+## Day 05 — 2026-12-13
+
+- Starting point: `day-04` (end of Day 04).
+- New Mock Interviewer: pick a topic (Compose, Coroutines, Architecture, Performance, Testing) and a level (Junior, Mid, Senior), answer 5 Android questions from a Gemini interviewer, then get a scorecard.
+- Live chat with Gemini through `startChat(history)`. `Interview` keeps the history and only remembers a turn after a good reply, so a failed request never pollutes it.
+- Token meter and cost estimate from `usageMetadata`, shown per request and in total.
+- Answer 5 is scored twice in parallel, once with full memory and once with only the last 3 turns, so you can compare score and input tokens.
+- `parseScorecard` reads Score / Strongest / Weakest / Study next and returns null if any is missing, so the plain reply is shown instead. Unit tests in `ScorecardParserTest`.
+- Failed requests can be retried: the answer goes back into the box and the bubble is removed.
+- Scorecard can be shared as a PNG (`FileProvider`, new `interview/` cache path). Keyboard resizes the screen (`adjustResize`).
+- Home screen has a new "Mock Interviewer" card; `MockInterview` added as a navigation destination.
+
+### What I learned
+
+- `startChat(history)` is stateless per call: you decide what history each request sees
+- Add a turn to history only after a successful reply; retry must not duplicate it
+- Full memory vs last 3 turns: same question, compare score and input tokens
+- `usageMetadata`: prompt tokens in, candidates + thoughts tokens out; cost = tokens × price
+- The app counts "Answer N of 5"; don't ask the model to count
+- `async` inside `supervisorScope` runs two requests in parallel; one failing doesn't cancel the other

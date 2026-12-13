@@ -8,6 +8,10 @@ import androidx.compose.ui.graphics.Color
 // Shared accent
 val Teal = Color(0xFF0B5D6B)
 
+// Mock Interviewer: filled green answer cards (white text on both)
+val AnswerGreenLight = Color(0xFF1E7A4C)
+val AnswerGreenDark = Color(0xFF2A7650)
+
 // Light
 val GroundLight = Color(0xFFF2F4F3)
 val CardLight = Color(0xFFFFFFFF)
