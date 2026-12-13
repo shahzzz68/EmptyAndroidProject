@@ -20,6 +20,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
@@ -142,13 +143,25 @@ private fun AskContent(viewModel: AskViewModel) {
       modifier = Modifier.fillMaxWidth(),
     )
     PrimaryButton(
-      text = if (state.isLoading) "Sending…" else "Send",
+      text = if (state.isStreaming) "Streaming…" else "Send",
       icon = R.drawable.ic_send,
-      loading = state.isLoading,
-      enabled = !state.isLoading && state.prompt.isNotBlank(),
+      loading = state.isStreaming,
+      enabled = !state.isStreaming && state.prompt.isNotBlank(),
       onClick = viewModel::send,
       modifier = Modifier.padding(top = 4.dp),
     )
+    if (state.isStreaming) {
+      OutlinedButton(
+        onClick = viewModel::cancel,
+        shape = MaterialTheme.shapes.medium,
+        modifier = Modifier
+          .fillMaxWidth()
+          .height(48.dp),
+      ) {
+        Icon(painterResource(R.drawable.ic_close), contentDescription = null, modifier = Modifier.size(18.dp))
+        Text("Stop", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 8.dp))
+      }
+    }
   }
 
   when {
@@ -157,13 +170,25 @@ private fun AskContent(viewModel: AskViewModel) {
       message = "Check your connection and send again. Your prompt is kept.\n${state.error}",
       onRetry = viewModel::send,
     )
-    state.isLoading -> ReplyLoading()
-    state.reply.isNotEmpty() -> ReplySection(reply = state.reply, tokenCount = state.tokenCount)
+    state.isStreaming && state.reply.isEmpty() -> ReplyLoading()
+    state.reply.isNotEmpty() -> ReplySection(
+      reply = state.reply,
+      tokenCount = state.tokenCount,
+      stats = timingText(state),
+    )
   }
 }
 
+/** "TTFT: X ms · Total: Y s", with "…" for values not known yet. */
+private fun timingText(state: AskUiState): String {
+  val ttft = state.ttftMs?.let { "$it ms" } ?: "…"
+  val total = state.totalMs?.let { "%.1f s".format(it / 1000.0) } ?: "…"
+  val stopped = if (state.wasCancelled) " · Stopped" else ""
+  return "TTFT: $ttft · Total: $total$stopped"
+}
+
 @Composable
-private fun ReplySection(reply: String, tokenCount: Int?) {
+private fun ReplySection(reply: String, tokenCount: Int?, stats: String) {
   Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Row(
       modifier = Modifier.fillMaxWidth(),
@@ -179,6 +204,11 @@ private fun ReplySection(reply: String, tokenCount: Int?) {
         modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
       )
     }
+    Text(
+      text = stats,
+      style = MaterialTheme.typography.labelMedium,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
   }
 }
 
