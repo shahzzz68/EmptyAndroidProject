@@ -4,13 +4,13 @@ Each day has one commit and one tag (`day-NN`) marking the project state at the 
 
 ## Day 01 — 2026-12-06
 
-- Starting point: `day-00` (baseline before the challenge).
+- Starting point: the Gemini Learning app as it was before this log began (Day 1 is the first day of the challenge).
 - Git set up for the project; `.gitignore` extended for Kotlin cache and signing/Firebase files.
 - Progress for today: _to be filled in_
 
 ### What I learned
 
-- One commit plus one tag per day (`day-NN`) makes each day's work easy to diff: `git diff day-00 day-01`.
+- One commit plus one tag per day (`day-NN`) makes each day's work easy to diff: `git diff day-01 day-02`.
 - _Add anything else you learned on Day 1 here._
 
 ## Day 02 — 2026-12-13
