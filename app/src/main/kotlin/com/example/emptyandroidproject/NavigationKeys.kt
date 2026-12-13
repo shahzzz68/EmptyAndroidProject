@@ -10,3 +10,6 @@ import kotlinx.serialization.Serializable
 
 /** Offline playground for temperature, Top-K and Top-P. */
 @Serializable data object Sampling : NavKey
+
+/** Paste code, get a roast card you can share. */
+@Serializable data object Roast : NavKey

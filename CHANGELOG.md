@@ -50,3 +50,20 @@ Each day has one commit and one tag (`day-NN`) marking the project state at the 
 - Subtract the max score before `exp()` so low temperatures don't overflow
 - Top-K keeps the K likeliest words; Top-P keeps the smallest set whose probability adds up to P
 - After shortlisting, renormalize so probabilities add up to 1 again, then pick randomly by weight
+
+## Day 04 — 2026-12-13
+
+- Starting point: `day-03` (end of Day 03).
+- New "Roast my code" screen: paste Kotlin, get a short roast, a fix and a score out of 10 from "Captain Barnacle".
+- Three prompt styles to compare: Plain (no system instruction), Persona (system instruction), and Persona + examples (few-shot).
+- Reply streams in; `parseRoast` splits it into Roast / Fix / Score by label and never throws. Unit tests in `RoastParserTest`.
+- Roast result is drawn as a card that can be shared as a PNG through the share sheet (`FileProvider` + `file_paths.xml`).
+- Home screen has a new "Roast my code" card; `Roast` added as a navigation destination.
+
+### What I learned
+
+- System instruction sets persona and rules; few-shot examples lock the output format
+- Same model, three styles: compare Plain vs Persona vs Persona + examples
+- Parse model text by labels (`Roast:`, `Fix:`, `Score:`); handle missing parts and code fences
+- Share an image: save bitmap to cache, `FileProvider` URI, `ACTION_SEND` with `FLAG_GRANT_READ_URI_PERMISSION`
+- Keep `roastedCode` in state so the card shows what was roasted, not what is typed now

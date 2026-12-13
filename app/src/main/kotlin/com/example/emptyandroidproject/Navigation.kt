@@ -8,6 +8,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.example.emptyandroidproject.ui.ask.AskScreen
 import com.example.emptyandroidproject.ui.main.MainScreen
+import com.example.emptyandroidproject.ui.roast.RoastScreen
 import com.example.emptyandroidproject.ui.sampling.SamplingScreen
 
 @Composable
@@ -28,6 +29,7 @@ fun MainNavigation() {
           MainScreen(
             onAsk = { prompt -> backStack.add(Ask(prompt)) },
             onOpenSampling = { backStack.add(Sampling) },
+            onOpenRoast = { backStack.add(Roast) },
           )
         }
         entry<Ask> { key ->
@@ -35,6 +37,9 @@ fun MainNavigation() {
         }
         entry<Sampling> {
           SamplingScreen(onBack = { backStack.removeLastOrNull() })
+        }
+        entry<Roast> {
+          RoastScreen(onBack = { backStack.removeLastOrNull() })
         }
       },
   )

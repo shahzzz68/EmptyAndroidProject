@@ -50,6 +50,7 @@ fun MainScreen(
   onAsk: (prompt: String) -> Unit,
   modifier: Modifier = Modifier,
   onOpenSampling: () -> Unit = {},
+  onOpenRoast: () -> Unit = {},
 ) {
   Scaffold(
     modifier = modifier,
@@ -91,6 +92,7 @@ fun MainScreen(
         }
         StarterGrid(onPick = onAsk)
         SamplingCard(onClick = onOpenSampling)
+        RoastEntryCard(onClick = onOpenRoast)
       }
 
       Spacer(Modifier.size(16.dp))
@@ -164,6 +166,34 @@ private fun SamplingCard(onClick: () -> Unit) {
         Text("Sampling playground", style = MaterialTheme.typography.titleSmall)
         Text(
           "See how temperature, Top-K and Top-P pick the next word.",
+          style = MaterialTheme.typography.bodyMedium,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+      }
+    }
+  }
+}
+
+/** Opens the Roast My Code screen. */
+@Composable
+private fun RoastEntryCard(onClick: () -> Unit) {
+  Surface(
+    onClick = onClick,
+    modifier = Modifier.fillMaxWidth(),
+    shape = MaterialTheme.shapes.large,
+    color = MaterialTheme.colorScheme.surfaceContainerLowest,
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+  ) {
+    Row(
+      modifier = Modifier.padding(16.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+      IconTile(icon = R.drawable.ic_code)
+      Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text("Roast my code", style = MaterialTheme.typography.titleSmall)
+        Text(
+          "Paste Kotlin, get a roast, a fix and a score to share.",
           style = MaterialTheme.typography.bodyMedium,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
