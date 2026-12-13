@@ -35,3 +35,18 @@ Each day has one commit and one tag (`day-NN`) marking the project state at the 
 - Catch `CancellationException` before `Exception`, else Stop looks like error
 - `async` for token count in parallel; `await()` before finish
 - UI state immutable: `_uiState.update { it.copy(...) }`, UI derived from state only
+
+## Day 03 — 2026-12-13
+
+- Starting point: `day-02` (end of Day 02).
+- New offline Sampling playground screen: shows how temperature, Top-K and Top-P choose the next word, no network needed.
+- `Sampler` turns raw word scores into probabilities (softmax with temperature), shortlists with Top-K then Top-P, and picks a word by weighted random draw. Unit tests in `SamplerTest`.
+- `SamplingViewModel` holds the state; `SamplingScreen` shows the controls and word probabilities.
+- Home screen has a new "Sampling playground" card; `Sampling` added as a navigation destination.
+
+### What I learned
+
+- Temperature: softmax of `score / temperature`; low = sharper, high = flatter
+- Subtract the max score before `exp()` so low temperatures don't overflow
+- Top-K keeps the K likeliest words; Top-P keeps the smallest set whose probability adds up to P
+- After shortlisting, renormalize so probabilities add up to 1 again, then pick randomly by weight

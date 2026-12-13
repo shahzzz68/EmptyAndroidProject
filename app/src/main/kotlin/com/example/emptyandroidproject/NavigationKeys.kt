@@ -7,3 +7,6 @@ import kotlinx.serialization.Serializable
 
 /** The Ask screen; [prompt] pre-fills the prompt field (from a Home starter card). */
 @Serializable data class Ask(val prompt: String = "") : NavKey
+
+/** Offline playground for temperature, Top-K and Top-P. */
+@Serializable data object Sampling : NavKey
