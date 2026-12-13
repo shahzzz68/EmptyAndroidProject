@@ -6,12 +6,17 @@ Each day has one commit and one tag (`day-NN`) marking the project state at the 
 
 - Starting point: the Gemini Learning app as it was before this log began (Day 1 is the first day of the challenge).
 - Git set up for the project; `.gitignore` extended for Kotlin cache and signing/Firebase files.
-- Progress for today: _to be filled in_
+- Learned to set up Firebase AI Logic in the app: Firebase project and `google-services.json`, the Firebase BoM plus the `firebase-ai` dependency, and a shared Gemini model created through `Firebase.ai`.
+- App Check added (debug provider for development, Play Integrity for release).
 
 ### What I learned
 
 - One commit plus one tag per day (`day-NN`) makes each day's work easy to diff: `git diff day-01 day-02`.
-- _Add anything else you learned on Day 1 here._
+- **Firebase AI Logic** lets the app call Gemini through the Firebase SDK, so no Gemini API key ships inside the app.
+- **Setup steps:** create/link a Firebase project, add `google-services.json` to `app/`, apply the Google Services plugin, and add the Firebase BoM so library versions stay in sync.
+- **Model creation:** `Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(name)`, created once (lazy) and shared by the screens.
+- **`google-services.json` stays out of git** (it is in `.gitignore`), along with signing files.
+- **App Check** protects the backend from abuse: the debug provider for local builds, Play Integrity for release builds.
 
 ## Day 02 — 2026-12-13
 
